@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Guest Feedback for Host</title>
+
+  <style>
+    :root {
+      --text: #222222;
+      --muted: #6b6b6b;
+      --border: #d8d8d8;
+      --soft: #f7f7f7;
+      --accent: #b48a3c;
+      --white: #ffffff;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background: #f3f3f3;
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+      line-height: 1.5;
+    }
+
+    .toolbar {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      padding: 14px;
+      background: rgba(255, 255, 255, 0.96);
+      border-bottom: 1px solid var(--border);
+      backdrop-filter: blur(10px);
+    }
+
+    .toolbar button {
+      min-height: 44px;
+      padding: 0 18px;
+      border: 1px solid var(--text);
+      border-radius: 8px;
+      background: var(--text);
+      color: var(--white);
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .toolbar button.secondary {
+      background: var(--white);
+      color: var(--text);
+    }
+
+    .page {
+      width: min(92%, 850px);
+      margin: 32px auto;
+      padding: 48px 52px;
+      background: var(--white);
+      border: 1px solid #e5e5e5;
+      box-shadow: 0 18px 45px rgba(0, 0, 0, 0.08);
+    }
+
+    .header {
+      padding-bottom: 24px;
+      border-bottom: 2px solid var(--text);
+			align-items: center;
+    }
+
+    .eyebrow {
+      margin: 0 0 8px;
+      color: var(--accent);
+			align-items: center;
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 2rem;
+			align-items: center;
+      line-height: 1.15;
+      letter-spacing: -0.03em;
+    }
+
+    .intro {
+      margin: 14px 0 0;
+      color: var(--muted);
+      font-size: 0.97rem;
+    }
+
+    .details-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+      margin-top: 26px;
+    }
+
+    .field {
+      margin-top: 26px;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    .field.compact {
+      margin-top: 0;
+    }
+
+    label,
+    .field-title {
+      display: block;
+      margin-bottom: 8px;
+      font-size: 0.95rem;
+      font-weight: 800;
+    }
+
+    .help {
+      display: block;
+      margin-top: -3px;
+      margin-bottom: 10px;
+      color: var(--muted);
+      font-size: 0.82rem;
+      font-weight: 400;
+    }
+
+    input[type="text"],
+    input[type="date"],
+    textarea,
+    select {
+      width: 100%;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--white);
+      color: var(--text);
+      font: inherit;
+      outline: none;
+    }
+
+    input[type="text"],
+    input[type="date"],
+    select {
+      min-height: 44px;
+      padding: 10px 12px;
+    }
+
+    textarea {
+      min-height: 130px;
+      padding: 13px;
+      resize: vertical;
+      overflow: hidden;
+    }
+
+    textarea.tall {
+      min-height: 170px;
+    }
+
+    textarea:focus,
+    input:focus,
+    select:focus {
+      border-color: var(--text);
+      box-shadow: 0 0 0 2px rgba(34, 34, 34, 0.08);
+    }
+
+    .rating-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px 22px;
+      padding: 14px 16px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--soft);
+    }
+
+    .rating-row label {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      margin: 0;
+      font-weight: 600;
+    }
+
+    input[type="radio"] {
+      width: 17px;
+      height: 17px;
+      accent-color: var(--text);
+    }
+
+    .signature-row {
+      display: grid;
+      grid-template-columns: 1fr 220px;
+      gap: 24px;
+      margin-top: 32px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border);
+    }
+
+    .line-field {
+      min-height: 38px;
+      border: none;
+      border-bottom: 1px solid var(--text);
+      border-radius: 0;
+    }
+
+    .footer-note {
+      margin: 28px 0 0;
+      color: var(--muted);
+      font-size: 0.78rem;
+      text-align: center;
+    }
+
+    @media (max-width: 700px) {
+      .page {
+        width: calc(100% - 20px);
+        margin: 16px auto;
+        padding: 30px 22px;
+      }
+
+      .details-grid,
+      .signature-row {
+        grid-template-columns: 1fr;
+      }
+
+      .toolbar {
+        position: static;
+      }
+
+      h1 {
+        font-size: 1.65rem;
+      }
+    }
+
+    @media print {
+      @page {
+        size: letter;
+        margin: 0.55in;
+      }
+
+      body {
+        background: #ffffff;
+      }
+
+      .toolbar {
+        display: none !important;
+      }
+
+      .page {
+        width: 100%;
+        margin: 0;
+        padding: 0;
+        border: none;
+        box-shadow: none;
+      }
+
+      input,
+      textarea,
+      select {
+        background: #ffffff !important;
+        color: #000000 !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+
+      textarea {
+        resize: none;
+      }
+
+      .rating-row {
+        background: #ffffff;
+      }
+
+      .field,
+      .signature-row {
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="toolbar">
+    <button type="button" onclick="window.print()">Print / Save as PDF</button>
+    <button type="button" class="secondary" onclick="clearForm()">Clear Form</button>
+  </div>
+
+  <main class="page">
+    <header class="header">
+      <p class="eyebrow">Guest Feedback Report</p>
+      <h1>Detailed Feedback Summary</h1>
+      <p class="intro">
+        Thank you for hosting me. I wanted to share thoughtful feedback about the stay,
+        including what went well and a few areas that may help improve the experience for future guests. With a decade of experience in the property management industry, overseeing various asset types, primarily class
+				A mid-rise and high-rise assets, I think you will find this imformation very valuable.🙂
+      </p>
+    </header>
+
+    <section class="details-grid">
+      <div class="field compact">
+        <label for="guestName">Guest name</label>
+        <input type="text" id="guestName" placeholder="Enter name">
+      </div>
+			   <div class="field compact">
+        <label for="Propertyname">Property Name/Unit</label>
+        <input type="text" id="propertyname" placeholder="Example: Cortland River Oaks">
+      </div>
+
+      <div class="field compact">
+        <label for="reservationDates">Reservation dates</label>
+        <input type="text" id="stayDates" placeholder="Example: July 10–15, 2026">
+      </div>
+    </section>
+
+    <section class="field">
+      <span class="field-title">Overall impression of the property, unit and guest experience</span>
+      <span class="help">Select the option that best reflects your overall experience.</span>
+
+      <div class="rating-row">
+        <label><input type="radio" name="overall"> Excellent</label>
+        <label><input type="radio" name="overall"> Very good</label>
+        <label><input type="radio" name="overall"> Good</label>
+        <label><input type="radio" name="overall"> Fair</label>
+        <label><input type="radio" name="overall"> Poor</label>
+      </div>
+    </section>
+
+    <section class="field">
+      <label for="wentWell">What went well or made the experience pleasant?</label>
+      <span class="help">
+        Consider the home, cleanliness, comfort, location, amenities, check-in process,
+        communication, or anything else you appreciated.
+      </span>
+      <textarea id="wentWell" class="auto-grow" placeholder="Type your feedback here..."></textarea>
+    </section>
+
+    <section class="field">
+      <label for="couldBeBetter">What could have been better?</label>
+      <span class="help">
+        This may include the overall experience, communication between the host and guest,
+        check-in instructions, response time, expectations, privacy, or handling of concerns.
+      </span>
+      <textarea id="couldBeBetter" class="auto-grow" placeholder="Type your feedback here..."></textarea>
+    </section>
+
+    <section class="field">
+      <label for="missingItems">What was the home missing?</label>
+      <span class="help">
+        Please include any supplies, dishes, cookware, linens, furniture, hardware,
+        appliances, toiletries, cleaning supplies, utilities, or other practical items.
+      </span>
+      <textarea id="missingItems" class="auto-grow" placeholder="Type any missing or recommended items here..."></textarea>
+    </section>
+
+    <section class="field">
+      <span class="field-title">Opinion of the price or rental rate</span>
+      <span class="help">
+        Compare the rate with similar listings in the same general area.
+      </span>
+
+      <div class="rating-row">
+        <label><input type="radio" name="price"> Much lower than comparable listings</label>
+        <label><input type="radio" name="price"> Slightly lower</label>
+        <label><input type="radio" name="price"> About the same</label>
+        <label><input type="radio" name="price"> Slightly higher</label>
+        <label><input type="radio" name="price"> Much higher</label>
+      </div>
+    </section>
+
+    <section class="field">
+      <label for="priceComments">Additional comments about the price or overall value</label>
+      <span class="help">
+        You may include whether the rate felt fair based on the condition, location,
+        amenities, length of stay, or nearby alternatives.
+      </span>
+      <textarea id="priceComments" class="auto-grow" placeholder="Type your comments here..."></textarea>
+    </section>
+
+    <section class="field">
+      <label for="finalFeedback">Final guest feedback for the host</label>
+      <span class="help">
+        Include any final recommendations, concerns, appreciation, or other information
+        you would like the host to know.
+      </span>
+      <textarea id="finalFeedback" class="tall auto-grow" placeholder="Type your final feedback here..."></textarea>
+    </section>
+
+    <section class="signature-row">
+      <div>
+        <label for="signature">Guest signature or typed name</label>
+        <input class="line-field" type="text" id="signature">
+      </div>
+
+      <div>
+        <label for="dateCompleted">Date completed</label>
+        <input class="line-field" type="date" id="dateCompleted">
+      </div>
+    </section>
+
+    <p class="footer-note">
+      This feedback is intended to provide the host with constructive information
+      about the guest experience and the condition or functionality of the home.
+    </p>
+  </main>
+
+  <script>
+    function resizeTextarea(textarea) {
+      textarea.style.height = "auto";
+      textarea.style.height = Math.max(textarea.scrollHeight, 130) + "px";
+    }
+
+    document.querySelectorAll(".auto-grow").forEach((textarea) => {
+      textarea.addEventListener("input", () => resizeTextarea(textarea));
+    });
+
+    function clearForm() {
+      document.querySelectorAll("input[type='text'], input[type='date'], textarea").forEach((field) => {
+        field.value = "";
+        if (field.tagName === "TEXTAREA") {
+          field.style.height = "";
+        }
+      });
+
+      document.querySelectorAll("input[type='radio']").forEach((radio) => {
+        radio.checked = false;
+      });
+    }
+  </script>
+</body>
+</html>
